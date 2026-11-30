@@ -12,6 +12,8 @@ A small content site with honest AI guides for online sellers. Plain HTML and CS
 | `listings/`, `product-photos/`, `customer-service/`, `marketing/`, `shop-seo/` | Topic pages that list the guides |
 | `etsy-product-descriptions-ai/`, `ai-prompts-customer-messages/`, `ai-product-titles/`, `white-background-product-photos-ai/`, `etsy-tags/` | Guides (each guide is a folder with an `index.html`, so its address is short) |
 | `prompts/` | Prompt library: links to every prompt in the guides |
+| `prompt-builder/` | Free prompt builder tool (its code is in `prompt-builder.js`) |
+| `etsy-tag-checker/` | Free Etsy tag checker. Everything (page, styles, code) is in its one `index.html`; it runs in the visitor's browser and sends nothing anywhere |
 | `tools/` | Tools tested: how tools are tested and the reviews |
 | `about/`, `contact/`, `privacy/`, `disclosure/` | Info pages |
 | `404.html` | Page shown for a wrong address |
@@ -29,6 +31,14 @@ A small content site with honest AI guides for online sellers. Plain HTML and CS
 - **Animations:** speeds and delays are in `ANIMATION_SETTINGS` at the top of `animations.js`; the animation styles are at the bottom of `styles.css`. Visitors who turn off motion in their device settings see no animations.
 - **Menu and footer links:** in every page's `<header>` and `<footer>`; they are the same on every page.
 - **Author name and email:** in the About, Contact and Privacy pages and the author box at the end of each guide.
+
+## Etsy tag checker: where to change the rules
+Open `etsy-tag-checker/index.html` and find `TAG_CHECKER_SETTINGS` near the bottom:
+- `maximumTags` (13) and `maximumCharacters` (20): Etsy's limits. Change them if Etsy changes its rules.
+- `repeatedWordWarningCount` (3): a word used in this many tags gets the "used too often" note. This is our own advice, not an Etsy rule.
+- `ignoredWords`: small words like "for" and "the" that are never counted as repeats.
+- `exampleTags`: the tags loaded by the "Try an example" button.
+If you change a rule, also update the "What the checker looks at" list and the FAQ on the same page.
 
 ## Launch status (launched 2026-11-09)
 - Done: noindex removed from every page except `404.html` (an error page should stay out of Google; new pages must NOT get a noindex line).
@@ -63,5 +73,5 @@ The site updates about a minute later. `drafts/` and `PLAN.md` are never uploade
 The PDF is made from the prompts on the site, word for word.
 1. Run `python3 drafts/build_prompt_pack.py .` in this folder. It rebuilds `drafts/prompt-pack.html` and prints how many prompts it found.
 2. Turn it into a PDF with Chrome: open `drafts/prompt-pack.html` in Chrome, press Cmd+P, choose "Save as PDF", turn off headers and footers, and save it as `downloads/seller-notebook-prompt-pack.pdf`.
-3. If the number of prompts changed, update "All 16 prompts" in the download boxes on the home page and the Prompts page.
+3. If the number of prompts changed, update "All 53 prompts" (the number in the text) in the download boxes on the home page and the Prompts page.
 4. Upload the new PDF.

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Etsy Tag Checker (13 Tags, 20 Characters) – Seller Notebook</title>
+  <meta name="description" content="Free Etsy tag checker: paste your tags and see character counts, tags over 20 characters, repeats, words used too often and empty slots. No sign-up.">
+  <link rel="canonical" href="https://sellernotebook.com/etsy-tag-checker/">
+  <meta property="og:url" content="https://sellernotebook.com/etsy-tag-checker/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Etsy Tag Checker (13 Tags, 20 Characters) – Seller Notebook">
+  <meta property="og:description" content="Free Etsy tag checker: paste your tags and see character counts, tags over 20 characters, repeats, words used too often and empty slots. No sign-up.">
+  <meta property="og:site_name" content="Seller Notebook">
+  <meta property="og:image" content="https://sellernotebook.com/images/og-etsy-tag-checker.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/animations.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Etsy Tag Checker",
+      "url": "https://sellernotebook.com/etsy-tag-checker/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "description": "Free Etsy tag checker: paste your tags and see character counts, tags over 20 characters, repeats, words used too often and empty slots. No sign-up.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Seller Notebook",
+        "url": "https://sellernotebook.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sellernotebook.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Shop SEO",
+          "item": "https://sellernotebook.com/shop-seo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Etsy tag checker",
+          "item": "https://sellernotebook.com/etsy-tag-checker/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many tags can an Etsy listing have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Up to 13. Etsy recommends using all 13, because each tag is one more chance to match a search."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long can an Etsy tag be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Up to 20 characters, spaces included. The checker counts every character for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which characters can I use in Etsy tags?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Letters, numbers and spaces. Apostrophes and hyphens are allowed inside a tag, but a tag can't start with them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need both \"candle\" and \"candles\" as tags?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Etsy says it matches root words, so the singular and plural count as the same. Use the slot for a different phrase."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the checker save my tags?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything runs in your browser. Nothing you type is sent anywhere."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="ticgl8RA6b248VRS7TZu6A" async></script>
+  <style>
+    /* Etsy tag checker – styles used only on this page */
+    .tag-checker-form { display: grid; gap: 12px; padding: 20px; border-right: 1px solid var(--color-line); align-content: start; }
+    .tag-checker-form label { display: grid; gap: 6px; font-size: 0.9rem; font-weight: 600; }
+    .tag-checker-form textarea { font: inherit; font-size: 0.95rem; color: var(--color-ink); background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 8px; padding: 10px; width: 100%; min-height: 230px; resize: vertical; }
+    .tag-checker-form textarea:focus { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+    .tag-checker-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-checker-result { padding: 16px 20px 20px; min-width: 0; }
+    .tag-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .tag-summary li { border-radius: 999px; padding: 4px 12px; font-size: 0.85rem; font-weight: 600; background: var(--color-accent-soft); color: var(--color-accent); }
+    .tag-summary li.is-problem { background: #fbe3e1; color: #a1322a; }
+    .tag-summary li.is-good { background: #e2f3e4; color: #23683a; }
+    .tag-list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 6px; }
+    .tag-row { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; gap: 10px; align-items: center; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 8px; padding: 7px 10px; font-size: 0.92rem; }
+    .tag-row.is-problem { border-color: #e3a19a; background: #fdf1ef; }
+    .tag-row.is-warning { border-color: #e9cf7a; background: #fdf8e4; }
+    .tag-number { color: var(--color-muted); font-size: 0.8rem; }
+    .tag-text { overflow-wrap: anywhere; }
+    .tag-note { display: block; font-size: 0.8rem; color: var(--color-muted); }
+    .tag-count { font-family: var(--font-code); font-size: 0.85rem; white-space: nowrap; }
+    .tag-count.is-over { color: #a1322a; font-weight: 700; }
+    .tag-checker-result h3 { font-size: 1rem; margin: 14px 0 6px; }
+    .tag-checker-empty { color: var(--color-muted); font-size: 0.95rem; }
+    @media (max-width: 760px) { .tag-checker-form { border-right: none; border-bottom: 1px solid var(--color-line); } }
+    @media (prefers-color-scheme: dark) {
+      .tag-summary li.is-problem, .tag-row.is-problem { background: #3a2220; color: #f0b4ad; border-color: #6b3a35; }
+      .tag-summary li.is-good { background: #1f3424; color: #a6dcb2; }
+      .tag-row.is-warning { background: #34301c; border-color: #6a5d2c; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">Seller <span>Notebook</span></a>
+      <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/listings/">Listings</a>
+      <a href="/product-photos/">Photos</a>
+      <a href="/customer-service/">Customer service</a>
+      <a href="/marketing/">Marketing</a>
+      <a href="/shop-seo/">Shop SEO</a>
+      <a href="/prompts/">Prompts</a>
+      <a href="/about/">About</a>
+      </nav>
+      <a class="button button-small" href="/prompts/">Free prompts</a>
+    </div>
+  </header>
+    <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop-seo/">Shop SEO</a> / Etsy tag checker</nav>
+      <h1>Free Etsy Tag Checker</h1>
+      <p class="lead">Paste your tags and see what to fix: tags over 20 characters, repeats, words you use too often and empty slots. Free, no sign-up. Nothing you type leaves this page.</p>
+      <div class="tool-window">
+        <div class="tool-window-bar"><span class="tool-window-dots"><i></i><i></i><i></i></span><span>Etsy tag checker</span><span class="tool-window-badge">Free tool</span></div>
+        <div class="tool-window-body">
+          <form class="tag-checker-form" onsubmit="return false">
+            <label for="tag-input">Your tags (one per line, or separated by commas)</label>
+            <textarea id="tag-input" spellcheck="false" placeholder="soy candle, wooden wick candle, fig candle"></textarea>
+            <div class="tag-checker-buttons">
+              <button class="button button-small" type="button" id="tag-example">Try an example</button>
+              <button class="button button-small" type="button" id="tag-clear">Clear</button>
+            </div>
+            <p class="builder-note">The checker follows Etsy's rules from the Etsy Help Center, checked in November 2026.</p>
+          </form>
+          <div class="tag-checker-result" aria-live="polite">
+            <div id="tag-result"><p class="tag-checker-empty">Paste your tags on the left. The results appear here as you type.</p></div>
+            <button class="button button-small" type="button" id="tag-copy" hidden>Copy clean tag list</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="narrow">
+        <h2>What the checker looks at</h2>
+        <ul>
+          <li><strong>13 tags:</strong> Etsy allows up to 13 tags per listing and recommends using all of them.</li>
+          <li><strong>20 characters:</strong> each tag can be up to 20 characters, spaces included.</li>
+          <li><strong>Allowed characters:</strong> letters, numbers and spaces. Apostrophes and hyphens are fine inside a tag, but not at the start.</li>
+          <li><strong>Repeats:</strong> the same tag twice, or the singular and plural of the same tag. Etsy matches root words, so "candle" and "candles" count as one.</li>
+          <li><strong>Words used too often:</strong> a word that appears in 3 or more tags. Each slot is a chance to match a different search, so vary your words.</li>
+        </ul>
+        <p>Rules from the Etsy Help Center article <a href="https://help.etsy.com/hc/en-us/articles/360000336307-How-to-Use-Tags-to-Get-Found-in-Search" target="_blank" rel="noopener">How to Use Tags to Get Found in Search</a>. The "words used too often" check is our own advice, not an Etsy rule.</p>
+
+        <h2>Next steps</h2>
+        <ul>
+          <li>Need tag ideas? Use the free prompt in <a href="/etsy-tags/">How to Choose Etsy Tags with AI</a>.</li>
+          <li>Need the words buyers search for? See <a href="/etsy-keywords/">How to Find Etsy Keywords for Free</a>.</li>
+          <li>Want the full picture? Read <a href="/etsy-seo-beginners/">Etsy SEO for Beginners</a>.</li>
+        </ul>
+
+        <h2 id="faq">FAQ</h2>
+        <div class="faq">
+      <h3>How many tags can an Etsy listing have?</h3>
+      <p>Up to 13. Etsy recommends using all 13, because each tag is one more chance to match a search.</p>
+      <h3>How long can an Etsy tag be?</h3>
+      <p>Up to 20 characters, spaces included. The checker counts every character for you.</p>
+      <h3>Which characters can I use in Etsy tags?</h3>
+      <p>Letters, numbers and spaces. Apostrophes and hyphens are allowed inside a tag, but a tag can&#x27;t start with them.</p>
+      <h3>Do I need both &quot;candle&quot; and &quot;candles&quot; as tags?</h3>
+      <p>No. Etsy says it matches root words, so the singular and plural count as the same. Use the slot for a different phrase.</p>
+      <h3>Does the checker save my tags?</h3>
+      <p>No. Everything runs in your browser. Nothing you type is sent anywhere.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; 2026 Seller Notebook. Honest AI guides for online sellers.</span>
+      <nav aria-label="Footer">
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="https://www.pinterest.com/sellernotebook/" rel="me noopener" target="_blank">Pinterest</a>
+      <a href="/tools/">Tools tested</a>
+      <a href="/prompt-builder/">Prompt builder</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/disclosure/">Affiliate disclosure</a>
+      </nav>
+    </div>
+  </footer>
+<script>
+/* Etsy tag checker. Plain JavaScript, no libraries. Everything runs in the browser.
+   All rules live in TAG_CHECKER_SETTINGS. Change them here if Etsy changes its rules. */
+var TAG_CHECKER_SETTINGS = {
+  maximumTags: 13,
+  maximumCharacters: 20,
+  repeatedWordWarningCount: 3,
+  ignoredWords: ['a', 'an', 'and', 'the', 'for', 'of', 'with', 'in', 'on', 'to', 'my', 'your'],
+  exampleTags: 'candle, soy candle, candles, gift, gift for her, handmade candle, fig candle, cosy, home decor, scented candle, candle gift, gift for candle lover'
+};
+
+(function () {
+  var input = document.getElementById('tag-input');
+  var result = document.getElementById('tag-result');
+  var copyButton = document.getElementById('tag-copy');
+  var cleanTags = [];
+
+  function escapeHtml(text) {
+    return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function splitTags(text) {
+    return text.split(/[\n,]+/).map(function (tag) {
+      return tag.replace(/\s+/g, ' ').trim();
+    }).filter(function (tag) { return tag.length > 0; });
+  }
+
+  function rootOfWord(word) {
+    var lower = word.toLowerCase().replace(/'s$/, '');
+    if (lower.length > 4 && /ies$/.test(lower)) { return lower.slice(0, -3) + 'y'; }
+    if (lower.length > 4 && /(ches|shes|sses|xes)$/.test(lower)) { return lower.slice(0, -2); }
+    if (lower.length > 3 && /s$/.test(lower) && !/ss$/.test(lower)) { return lower.slice(0, -1); }
+    return lower;
+  }
+
+  function rootOfTag(tag) {
+    return tag.split(' ').map(rootOfWord).join(' ');
+  }
+
+  function findCharacterProblem(tag) {
+    if (/^['’-]/.test(tag)) { return 'Starts with an apostrophe or hyphen. Etsy doesn’t allow that.'; }
+    if (/[^\p{L}\p{N} '’-]/u.test(tag)) { return 'Has a character Etsy doesn’t allow. Use only letters, numbers, spaces, apostrophes and hyphens.'; }
+    return '';
+  }
+
+  function checkTags() {
+    var tags = splitTags(input.value);
+    var settings = TAG_CHECKER_SETTINGS;
+    if (tags.length === 0) {
+      result.innerHTML = '<p class="tag-checker-empty">Paste your tags on the left. The results appear here as you type.</p>';
+      copyButton.hidden = true;
+      return;
+    }
+    var seenRoots = {};
+    var wordUse = {};
+    var problemCount = 0;
+    var warningCount = 0;
+    var rows = tags.map(function (tag, index) {
+      var notes = [];
+      var level = '';
+      var length = tag.length;
+      if (length > settings.maximumCharacters) {
+        notes.push((length - settings.maximumCharacters) + ' character' + (length - settings.maximumCharacters === 1 ? '' : 's') + ' too long.');
+        level = 'problem';
+      }
+      var characterProblem = findCharacterProblem(tag);
+      if (characterProblem) { notes.push(characterProblem); level = 'problem'; }
+      var root = rootOfTag(tag);
+      if (seenRoots[root] !== undefined) {
+        var first = tags[seenRoots[root]];
+        notes.push(first.toLowerCase() === tag.toLowerCase() ? 'Same as tag ' + (seenRoots[root] + 1) + '.' : 'Etsy treats this like tag ' + (seenRoots[root] + 1) + ' (“' + first + '”).');
+        if (!level) { level = 'warning'; }
+      } else {
+        seenRoots[root] = index;
+      }
+      if (index >= settings.maximumTags) {
+        notes.push('Over the limit of ' + settings.maximumTags + ' tags.');
+        level = 'problem';
+      }
+      var wordsInTag = {};
+      tag.split(' ').forEach(function (word) {
+        var wordRoot = rootOfWord(word.replace(/^['’-]+|['’-]+$/g, ''));
+        if (!wordRoot || settings.ignoredWords.indexOf(wordRoot) !== -1 || wordsInTag[wordRoot]) { return; }
+        wordsInTag[wordRoot] = true;
+        wordUse[wordRoot] = (wordUse[wordRoot] || 0) + 1;
+      });
+      if (level === 'problem') { problemCount += 1; }
+      if (level === 'warning') { warningCount += 1; }
+      return { tag: tag, length: length, notes: notes, level: level };
+    });
+
+    var overusedWords = Object.keys(wordUse).filter(function (word) {
+      return wordUse[word] >= settings.repeatedWordWarningCount;
+    }).sort(function (first, second) { return wordUse[second] - wordUse[first]; });
+
+    var emptySlots = Math.max(0, settings.maximumTags - tags.length);
+    var summary = '<ul class="tag-summary">';
+    summary += '<li class="' + (tags.length === settings.maximumTags ? 'is-good' : (tags.length > settings.maximumTags ? 'is-problem' : '')) + '">' + tags.length + ' of ' + settings.maximumTags + ' tags</li>';
+    summary += '<li class="' + (problemCount ? 'is-problem' : 'is-good') + '">' + (problemCount ? problemCount + ' to fix' : 'No rule problems') + '</li>';
+    if (warningCount) { summary += '<li class="is-problem">' + warningCount + ' repeat' + (warningCount === 1 ? '' : 's') + '</li>'; }
+    if (overusedWords.length) { summary += '<li>' + overusedWords.length + ' word' + (overusedWords.length === 1 ? '' : 's') + ' used too often</li>'; }
+    summary += '</ul>';
+
+    var list = '<ol class="tag-list">' + rows.map(function (row, index) {
+      var rowClass = row.level === 'problem' ? ' is-problem' : (row.level === 'warning' ? ' is-warning' : '');
+      var countClass = row.length > settings.maximumCharacters ? ' is-over' : '';
+      var notes = row.notes.length ? '<span class="tag-note">' + escapeHtml(row.notes.join(' ')) + '</span>' : '';
+      return '<li class="tag-row' + rowClass + '"><span class="tag-number">' + (index + 1) + '</span><span class="tag-text">' + escapeHtml(row.tag) + notes + '</span><span class="tag-count' + countClass + '">' + row.length + '/' + settings.maximumCharacters + '</span></li>';
+    }).join('') + '</ol>';
+
+    var advice = '';
+    if (overusedWords.length) {
+      advice += '<h3>Words used too often</h3><p>' + overusedWords.map(function (word) {
+        return '<strong>' + escapeHtml(word) + '</strong> (' + wordUse[word] + ' tags)';
+      }).join(', ') + '. Try new phrases with other words, like the material, the style, the occasion or who it’s for.</p>';
+    }
+    if (emptySlots > 0) {
+      advice += '<h3>' + emptySlots + ' empty slot' + (emptySlots === 1 ? '' : 's') + '</h3><p>Etsy recommends using all ' + settings.maximumTags + ' tags. Each one is another chance to match a search.</p>';
+    }
+    if (!problemCount && !warningCount && !overusedWords.length && emptySlots === 0) {
+      advice += '<h3>Looks good</h3><p>All tags follow Etsy’s rules, and your words are varied. Check that every tag is true for your item.</p>';
+    }
+
+    result.innerHTML = summary + list + advice;
+    cleanTags = rows.map(function (row) { return row.tag; });
+    copyButton.hidden = false;
+  }
+
+  input.addEventListener('input', checkTags);
+  document.getElementById('tag-example').addEventListener('click', function () {
+    input.value = TAG_CHECKER_SETTINGS.exampleTags;
+    checkTags();
+  });
+  document.getElementById('tag-clear').addEventListener('click', function () {
+    input.value = '';
+    checkTags();
+    input.focus();
+  });
+  copyButton.addEventListener('click', function () {
+    navigator.clipboard.writeText(cleanTags.join(', ')).then(function () {
+      copyButton.textContent = 'Copied';
+      setTimeout(function () { copyButton.textContent = 'Copy clean tag list'; }, 1500);
+    });
+  });
+})();
+</script>
+<script>
+document.querySelectorAll('.copy-button').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var text = button.closest('.prompt').querySelector('pre').innerText;
+    navigator.clipboard.writeText(text).then(function () {
+      button.textContent = 'Copied';
+      setTimeout(function () { button.textContent = 'Copy'; }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>
