@@ -13,6 +13,7 @@ A small content site with honest AI guides for online sellers. Plain HTML and CS
 | `etsy-product-descriptions-ai/`, `ai-prompts-customer-messages/`, `ai-product-titles/`, `white-background-product-photos-ai/`, `etsy-tags/` | Guides (each guide is a folder with an `index.html`, so its address is short) |
 | `prompts/` | Prompt library: links to every prompt in the guides |
 | `prompt-builder/` | Free prompt builder tool (its code is in `prompt-builder.js`) |
+| `seller-problem-prompts/` | "What's your problem?" prompt finder. The list of problems, tips and prompts is `FINDER_PROBLEMS` near the bottom of its `index.html`; the prompts are copied from the guides, so if you change a prompt in a guide, change it here too |
 | `etsy-tag-checker/` | Free Etsy tag checker. Everything (page, styles, code) is in its one `index.html`; it runs in the visitor's browser and sends nothing anywhere |
 | `tools/` | Tools tested: how tools are tested and the reviews |
 | `about/`, `contact/`, `privacy/`, `disclosure/` | Info pages |
@@ -73,5 +74,5 @@ The site updates about a minute later. `drafts/` and `PLAN.md` are never uploade
 The PDF is made from the prompts on the site, word for word.
 1. Run `python3 drafts/build_prompt_pack.py .` in this folder. It rebuilds `drafts/prompt-pack.html` and prints how many prompts it found.
 2. Turn it into a PDF with Chrome: open `drafts/prompt-pack.html` in Chrome, press Cmd+P, choose "Save as PDF", turn off headers and footers, and save it as `downloads/seller-notebook-prompt-pack.pdf`.
-3. If the number of prompts changed, update "All 53 prompts" (the number in the text) in the download boxes on the home page and the Prompts page.
+3. If the number of prompts changed, update "All 57 prompts" (the number in the text) in the download boxes on the home page and the Prompts page.
 4. Upload the new PDF.
