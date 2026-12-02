@@ -74,5 +74,5 @@ The site updates about a minute later. `drafts/` and `PLAN.md` are never uploade
 The PDF is made from the prompts on the site, word for word.
 1. Run `python3 drafts/build_prompt_pack.py .` in this folder. It rebuilds `drafts/prompt-pack.html` and prints how many prompts it found.
 2. Turn it into a PDF with Chrome: open `drafts/prompt-pack.html` in Chrome, press Cmd+P, choose "Save as PDF", turn off headers and footers, and save it as `downloads/seller-notebook-prompt-pack.pdf`.
-3. If the number of prompts changed, update "All 57 prompts" (the number in the text) in the download boxes on the home page and the Prompts page.
+3. If the number of prompts changed, update "All 69 prompts" (the number in the text) in the download boxes on the home page and the Prompts page.
 4. Upload the new PDF.
