@@ -331,7 +331,7 @@ body.photo-viewer-open { overflow: hidden; }
 
 /* Quote cards ("Quoted in" on the About page) */
 .quote-card { position: relative; margin: 16px 0 0; padding: 24px 24px 18px; background: var(--color-card); border: 1px solid var(--color-line); border-radius: var(--radius); }
-.quote-card::before { content: "\201C"; position: absolute; top: -6px; right: 18px; font-family: var(--font-heading); font-size: 5rem; line-height: 1; color: var(--color-accent-soft); }
+.quote-card::before { content: "\201C"; position: absolute; top: -6px; right: 18px; font-family: var(--font-heading); font-size: 5rem; line-height: 1; color: var(--color-accent); opacity: 0.35; }
 .quote-card blockquote { margin: 0; padding: 0; border: 0; background: none; }
 .quote-card blockquote p { position: relative; margin: 0; font-family: var(--font-heading); font-size: 1.2rem; line-height: 1.5; color: var(--color-ink); }
 .quote-card figcaption { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--color-line); font-size: 0.95rem; color: var(--color-muted); }
