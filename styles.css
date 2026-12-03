@@ -328,3 +328,13 @@ body.photo-viewer-open { overflow: hidden; }
 /* Example review with its facts and AI reply */
 .review-example { background: var(--color-card); border: 1px solid var(--color-line); border-left: 4px solid var(--color-accent); border-radius: var(--radius); padding: 12px 18px; margin: 16px 0; }
 .review-example p { margin: 6px 0; }
+
+/* Quote cards ("Quoted in" on the About page) */
+.quote-card { position: relative; margin: 16px 0 0; padding: 24px 24px 18px; background: var(--color-card); border: 1px solid var(--color-line); border-radius: var(--radius); }
+.quote-card::before { content: "\201C"; position: absolute; top: -6px; right: 18px; font-family: var(--font-heading); font-size: 5rem; line-height: 1; color: var(--color-accent-soft); }
+.quote-card blockquote { margin: 0; padding: 0; border: 0; background: none; }
+.quote-card blockquote p { position: relative; margin: 0; font-family: var(--font-heading); font-size: 1.2rem; line-height: 1.5; color: var(--color-ink); }
+.quote-card figcaption { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--color-line); font-size: 0.95rem; color: var(--color-muted); }
+.quote-card figcaption img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.quote-card figcaption strong { color: var(--color-ink); }
+.quote-card .quote-source { margin: 12px 0 0; font-size: 0.9rem; color: var(--color-muted); }
