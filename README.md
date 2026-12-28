@@ -8,6 +8,7 @@ A small content site with honest AI guides for online sellers. Plain HTML and CS
 | `index.html` | Home page |
 | `styles.css` | The whole look of the site, shared by every page |
 | `animations.js` | Scroll and hover animations; timings are in `ANIMATION_SETTINGS` at the top |
+| `google-analytics.js` | The cookie message and Google Analytics. The ID, the message text and how long a choice is remembered are in `ANALYTICS_SETTINGS` at the top. Analytics loads only after "Accept" and only on sellernotebook.com |
 | `photo-viewer.js` | Opens a photo bigger on top of the page; used by links with `data-photo-viewer` |
 | `listings/`, `product-photos/`, `customer-service/`, `marketing/`, `shop-seo/` | Topic pages that list the guides |
 | `etsy-product-descriptions-ai/`, `ai-prompts-customer-messages/`, `ai-product-titles/`, `white-background-product-photos-ai/`, `etsy-tags/` | Guides (each guide is a folder with an `index.html`, so its address is short) |
@@ -50,6 +51,7 @@ If you change a rule, also update the "What the checker looks at" list and the F
 - Done: Ahrefs Webmaster Tools (project added 2026-11-17, verified with the `ahrefs-site-verification` meta tag in `index.html`; don't remove that line). Free weekly Site Audit, Tuesdays 08:00 Belgrade time.
 - Done: Search Console linked in Ahrefs (GSC Insights), 2026-11-17.
 - Done: Ahrefs Web Analytics (2026-11-17). Its `<script src="https://analytics.ahrefs.com/analytics.js" ...>` line sits just before `</head>` on every page, and the Privacy page names it. **New pages must get the same line** (copying a guide folder does this).
+- Done: Google Analytics (2026-12-28, measurement ID G-YQ0Q5N047X). Its `<script src="/google-analytics.js" defer>` line sits under the Ahrefs line on every page; new pages need it too.
 
 ## Adding a new guide
 1. Copy one guide folder, rename it to the new short address, and change the title, description, date, text and the schema block in the `<head>`.
